@@ -43,6 +43,7 @@ Major release with breaking changes.
 - Fixed major slowdown risks on highly ambiguous tokenization paths.
 - Fixed newmm to keep runs of other non-Thai characters (emoji, CJK, punctuation)
   and Unicode digits as one token, matching PyThaiNLP newmm.
+- Fixed TCC rule order and end-of-text look-ahead to match PyThaiNLP `tcc_p`.
 
 ### Migration
 

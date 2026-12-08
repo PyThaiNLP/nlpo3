@@ -133,4 +133,15 @@ mod tests {
         assert!(positions.iter().all(|&p| p > 0 && p <= total_chars));
         assert_eq!(positions.last().copied(), Some(total_chars));
     }
+
+    #[test]
+    fn test_tcc_lookahead_matches_pythainlp() {
+        assert_eq!(tcc_pos("เหลียง"), [5, 6]);
+        assert_eq!(tcc_pos("เหนียน"), [5, 6]);
+        assert_eq!(tcc_pos("เคีย"), [4]);
+        assert_eq!(tcc_pos("เคีย\n"), [4, 5]);
+        assert_eq!(tcc_pos("เกลีย\n"), [5, 6]);
+        assert_eq!(tcc_pos("เกียก์"), [6]);
+        assert_eq!(tcc_pos("ธรรม์"), [5]);
+    }
 }
