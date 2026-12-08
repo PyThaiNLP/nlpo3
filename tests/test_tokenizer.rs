@@ -181,8 +181,8 @@ fn test_long_text_byte_tokenizer() {
     let safe_result = tokenizer
         .segment_with_options(&text, true, Some(16_384))
         .unwrap();
-    assert_eq!(result.len(), 1889);
-    assert_eq!(safe_result.len(), 1991);
+    assert_eq!(result.len(), 1848);
+    assert_eq!(safe_result.len(), 1849);
 }
 
 #[test]
@@ -279,6 +279,38 @@ fn test_thai_number() {
     assert_eq!(
         tokenizer.segment("USD๑,๙๘๔.๔๒").unwrap(),
         ["USD", "๑,๙๘๔.๔๒"]
+    );
+}
+
+#[test]
+fn test_non_thai_text() {
+    let mut relative_dict_path = env!("CARGO_MANIFEST_DIR").to_string();
+    relative_dict_path.push_str(DEFAULT_DICT_PATH);
+
+    let tokenizer = NewmmTokenizer::new(&relative_dict_path).unwrap();
+    assert_eq!(
+        tokenizer.segment("สวัสดี😀👍ครับ").unwrap(),
+        ["สวัสดี", "😀👍", "ครับ"]
+    );
+    assert_eq!(
+        tokenizer.segment("ราคา฿100!!").unwrap(),
+        ["ราคา", "฿", "100", "!!"]
+    );
+    assert_eq!(
+        tokenizer.segment("ดูที่ https://a.co/b?c=1 นะ").unwrap(),
+        ["ดู", "ที่", " ", "https", "://a.co/b?c=1", " ", "นะ"]
+    );
+    assert_eq!(
+        tokenizer.segment("อีเมล a_b@x.th ครับ").unwrap(),
+        ["อีเมล", " ", "a", "_b@x.th", " ", "ครับ"]
+    );
+    assert_eq!(
+        tokenizer.segment("๒๕๖๗ 1,234.5 １２ ০১").unwrap(),
+        ["๒๕๖๗", " ", "1,234.5", " ", "１２", " ", "০১"]
+    );
+    assert_eq!(
+        tokenizer.segment("中文ภาษาไทย").unwrap(),
+        ["中文", "ภาษาไทย"]
     );
 }
 

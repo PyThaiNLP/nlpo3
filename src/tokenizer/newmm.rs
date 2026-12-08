@@ -49,10 +49,10 @@ type CharacterIndex = usize;
 /// Native Unicode patterns for non-Thai text segments.
 const NON_THAI_READABLE_PATTERN: &[&str; 5] = &[
     r"^[-a-zA-Z]+",
-    r"^[0-9]+([,\.][0-9]+)*",
-    r"^[๐-๙]+([,\.][๐-๙]+)*",
+    r"^\d+([,\.]\d+)*",
     r"^[ \t]+",
     r"^\r?\n",
+    r"^[^\u{0E00}-\u{0E7F} \t\r\n]+",
 ];
 
 lazy_static! {
@@ -486,7 +486,7 @@ impl<D: DictBackend> NewmmTokenizer<D> {
         while txt.chars_len() >= TEXT_SCAN_END {
             let sample = txt.substring(TEXT_SCAN_BEGIN, TEXT_SCAN_END);
             let cut_pos = if let Some(space_char_index) = rfind_space_char_index(sample.as_str()) {
-                space_char_index + 1
+                space_char_index + 1 + TEXT_SCAN_BEGIN
             } else {
                 let word_tokens = Self::one_cut(&sample, custom_dict)?;
                 let mut token_max_index = 0;
