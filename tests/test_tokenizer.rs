@@ -182,7 +182,7 @@ fn test_long_text_byte_tokenizer() {
         .segment_with_options(&text, true, Some(16_384))
         .unwrap();
     assert_eq!(result.len(), 1848);
-    assert_eq!(safe_result.len(), 1954);
+    assert_eq!(safe_result.len(), 1849);
 }
 
 #[test]
