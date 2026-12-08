@@ -49,10 +49,10 @@ type CharacterIndex = usize;
 /// Native Unicode patterns for non-Thai text segments.
 const NON_THAI_READABLE_PATTERN: &[&str; 5] = &[
     r"^[-a-zA-Z]+",
-    r"^[0-9]+([,\.][0-9]+)*",
-    r"^[๐-๙]+([,\.][๐-๙]+)*",
+    r"^\d+([,\.]\d+)*",
     r"^[ \t]+",
     r"^\r?\n",
+    r"^[^\u{0E00}-\u{0E7F} \t\r\n]+",
 ];
 
 lazy_static! {
